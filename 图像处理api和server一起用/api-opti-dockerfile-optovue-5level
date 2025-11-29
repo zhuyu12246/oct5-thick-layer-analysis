@@ -1,0 +1,29 @@
+# base command example
+# build
+# sudo docker build -t api-opti-dockerfile-optovue-5level:v0.10 -f api-opti-dockerfile-optovue-5level .
+# clean
+# sudo docker rm $(sudo docker ps -a -q) -f
+# sudo docker rmi $(sudo docker images -f "dangling=true" -q)
+# test
+# sudo docker run -it api-opti-dockerfile-optovue-5level:v0.10 /bin/bash
+# sudo docker exec -it d5a710122bf9 /bin/bash
+# output
+# sudo docker save -o api-opti-dockerfile-optovue-5level_0.10.tar api-opti-dockerfile-optovue-5level:v0.10
+# sudo docker load -i api-opti-dockerfile-optovue-5level_0.10.tar
+
+# from calculate only
+FROM oct-optovue-five-level:v0.10
+
+# code copy
+COPY ./ApiOptiOptovueFiveMain.py /workspace/ApiOptiOptovueFiveMain.py
+COPY ./NNUnetTools.py /workspace/NNUnetTools.py
+COPY ./NNUnetV1Helper.py /workspace/NNUnetV1Helper.py
+COPY ./RunHelper.py /workspace/RunHelper.py
+
+# pip
+RUN pip3 install fastapi uvicorn[standard] python-multipart -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# command
+CMD ["python3", "/workspace/ApiOptiOptovueFiveMain.py", "--path=/workspace/nnUNet_trained_models/nnUNet/2d/Task046_OCTA500/nnUNetTrainerV2__nnUNetPlansv2.1"]
+
+
